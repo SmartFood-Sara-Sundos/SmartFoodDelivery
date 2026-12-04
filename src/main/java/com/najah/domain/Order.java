@@ -81,4 +81,7 @@ public class Order
     }
 
 
+    public double getAdditionalFee(){
+        return 0.0;
+    }
 }
