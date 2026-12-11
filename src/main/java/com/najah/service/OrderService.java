@@ -87,45 +87,30 @@ public class OrderService {
         }
     }
 
+
     public void updateOrderStatus(Order order, String newStatus){
         String currentStatus = order.getStatus();
 
         if(currentStatus.equals("Delivered") || currentStatus.equals(STATUS_CANCELLED)){
             throw new IllegalArgumentException("Denied: Delivered or Cancelled orders cannot be modified");
         }
-        boolean isValidTransition = false;
-        switch(currentStatus){
-            case "Pending":
-                if (newStatus.equals("Confirmed") || newStatus.equals(STATUS_CANCELLED)){
-                    isValidTransition = true;}break;
-            case "Confirmed":
-                if(newStatus.equals("Preparing")){
-                    isValidTransition = true;}
-                    break;
+        if(!isValidTransition(currentStatus,newStatus)){
+            throw new IllegalArgumentException("Denied: Invalid state transition from " + currentStatus +" to "+ newStatus);
+        }
+        order.setStatus(newStatus);
 
-            case "Preparing":
-                if(newStatus.equals("Ready")){
-                    isValidTransition = true;}
-                    break;
 
-            case "Ready":
-                if(newStatus.equals("Out for Delivery")){
-                    isValidTransition = true;}
-                    break;
+        }
+        private boolean isValidTransition(String currentStatus,String newStatus){
 
-            case "Out for Delivery":
-                if(newStatus.equals("Delivered")){
-                    isValidTransition = true;}
-                    break;
-            default: //default statement
-
-                }
-
-                if(isValidTransition){
-                    order.setStatus(newStatus);
-                }else{
-                    throw new IllegalArgumentException("Denied: Invalid state transition from "+currentStatus+" to "+newStatus);
-                }
+            return switch (currentStatus) {
+                case "Pending" -> newStatus.equals("Confirmed") || newStatus.equals(STATUS_CANCELLED);
+                case "Confirmed" -> newStatus.equals("Preparing");
+                case "Preparing" -> newStatus.equals("Ready");
+                case "Ready" -> newStatus.equals("Out for Delivery");
+                case "Out for Delivery" -> newStatus.equals("Delivered");
+                default -> false;
+            };
 
         }
 
