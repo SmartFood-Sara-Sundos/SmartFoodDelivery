@@ -70,7 +70,6 @@ class OrderServiceTest
     void testPlaceOrder_EmptyOrder()
     {
         OrderService orderService = new OrderService();
-        //MenuItem item = new MenuItem("M1","Burger",5.0,true);
         Restaurant rest = new Restaurant ("R1","KFC",true,null,2.0,Arrays.asList("Nablus","Jenin"));
         User customer = new User("sara","123","Customer");
 
