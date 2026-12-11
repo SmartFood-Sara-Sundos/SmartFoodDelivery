@@ -12,7 +12,7 @@ public class OrderService {
     // In-memory Database
     private Map<String, Order> orderDatabase = new HashMap<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(OrderService.class.getName());
-
+    private static final String STATUS_CANCELLED = "Cancelled";
 
     private PricingService pricingService = new PricingService();
 
@@ -76,7 +76,7 @@ public class OrderService {
 
         if (order.getStatus().equals("Pending"))
         {
-            order.setStatus("Cancelled");
+            order.setStatus(STATUS_CANCELLED);
             logger.info("Order " + orderId + " has been cancelled.");
             return true;
         }
@@ -90,13 +90,13 @@ public class OrderService {
     public void updateOrderStatus(Order order, String newStatus){
         String currentStatus = order.getStatus();
 
-        if(currentStatus.equals("Delivered") || currentStatus.equals("Cancelled")){
+        if(currentStatus.equals("Delivered") || currentStatus.equals(STATUS_CANCELLED)){
             throw new IllegalArgumentException("Denied: Delivered or Cancelled orders cannot be modified");
         }
         boolean isValidTransition = false;
         switch(currentStatus){
             case "Pending":
-                if (newStatus.equals("Confirmed") || newStatus.equals("Cancelled")){
+                if (newStatus.equals("Confirmed") || newStatus.equals(STATUS_CANCELLED)){
                     isValidTransition = true;}break;
             case "Confirmed":
                 if(newStatus.equals("Preparing")){
