@@ -117,7 +117,10 @@ public class OrderService {
                 if(newStatus.equals("Delivered")){
                     isValidTransition = true;}
                     break;
+            default: isValidTransition = false;//default statement
+                        break;
                 }
+
                 if(isValidTransition){
                     order.setStatus(newStatus);
                 }else{
