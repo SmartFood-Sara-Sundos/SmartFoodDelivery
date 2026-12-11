@@ -29,6 +29,7 @@ public class AuthService
      */
     public AuthService()
     {
+        //Intentionally empty default constructor
     }
 
     /**
