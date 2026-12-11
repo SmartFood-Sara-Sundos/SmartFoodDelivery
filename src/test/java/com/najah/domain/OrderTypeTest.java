@@ -45,11 +45,12 @@ public class OrderTypeTest {
     }
     @Test
     public void testScheduledOrder_ThrowsException(){
+        List<OrderItem> items = createItems();
         User customer = new User("Sondos","123","Customer");
         Restaurant restuarant =new Restaurant("R1","PizzaTime",true,null,8.0,Arrays.asList("Nablus"));
         LocalDateTime pastTime=LocalDateTime.now().minusHours(5);
         Exception e = assertThrows(IllegalArgumentException.class ,() ->{
-            new ScheduledOrder("SCHO-01",customer,restuarant,createItems(),"Nablus",pastTime);
+            new ScheduledOrder("SCHO-01",customer,restuarant,items,"Nablus",pastTime);
         });
         assertTrue(e.getMessage().contains("future delivery time"));
 
