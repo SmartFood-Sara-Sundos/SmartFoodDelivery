@@ -65,4 +65,40 @@ class NotificationTest
                 contains("Delivered")
         );
     }
+    @Test
+    void testRestaurantNotification_OrderStatusUpdate()
+    {
+        EmailService mockEmailService = mock(EmailService.class);
+        RestaurantNotifier notifier = new RestaurantNotifier(mockEmailService, "restaurant@kfc.com");
+
+        Order order = new Order("O-004", null, null, Collections.emptyList(), "Nablus");
+        order.addObserver(notifier);
+
+        order.setStatus("Confirmed");
+
+        verify(mockEmailService, times(1)).sendEmail(
+                eq("restaurant@kfc.com"),
+                eq("Smart Food Delivery - Restaurant Notification"),
+                contains("Confirmed")
+        );
+    }
+
+    @Test
+    void testDriverNotification_AssignedDriver()
+    {
+        EmailService mockEmailService = mock(EmailService.class);
+        DriverNotifier notifier = new DriverNotifier(mockEmailService, "driver@delivery.com");
+
+        Order order = new Order("O-005", null, null, Collections.emptyList(), "Nablus");
+        order.addObserver(notifier);
+
+        Driver driver = new Driver("D1", "Omar", true, 5.0, 15.0);
+        order.setAssignedDriver(driver);
+
+        verify(mockEmailService, times(1)).sendEmail(
+                eq("driver@delivery.com"),
+                eq("Smart Food Delivery - Driver Notification"),
+                contains("Omar has been assigned")
+        );
+    }
 }

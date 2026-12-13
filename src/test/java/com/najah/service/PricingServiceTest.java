@@ -75,4 +75,15 @@ class PricingServiceTest
         OrderItem orderItem = new OrderItem(item, 1);
         return new Order("O-999", null, null, Arrays.asList(orderItem), "Amman");
     }
+    @Test
+    void testCustomDeliveryPricingStrategy()
+    {
+        PricingService pricingService = new PricingService();
+        pricingService.setDeliveryPricingStrategy(driver -> 0.0);
+
+        Driver driver = new Driver("D1", "Omar", true, 10.0, 20.0);
+        double cost = pricingService.calculateDeliveryCost(driver);
+
+        assertEquals(0.0, cost);
+    }
 }
