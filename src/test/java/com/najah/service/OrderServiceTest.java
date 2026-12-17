@@ -97,6 +97,36 @@ class OrderServiceTest
         assertTrue(e.getMessage().contains("is unavailable"));
 
     }
+
+    @Test
+    void testPlaceOrder_ClosedRestaurant()
+    {
+        OrderService orderService = new OrderService();
+
+        MenuItem item = new MenuItem("M1", "Pizza", 15.0, true);
+
+        Restaurant rest = new Restaurant(
+                "R1", "Pizza Time", false,
+                Arrays.asList(item), 10.0,
+                Arrays.asList("Nablus")
+        );
+
+        User customer = new User("sara", "123", "Customer");
+
+        Order order = new Order(
+                "O-009", customer, rest,
+                Arrays.asList(new OrderItem(item, 1)),
+                "Nablus"
+        );
+
+        Exception e = assertThrows(
+                IllegalArgumentException.class,
+                () -> orderService.placeOrder(order)
+        );
+
+        assertTrue(e.getMessage().contains("Restaurant is closed"));
+    }
+
     @Test
     void testPlaceOrder_BelowMinimumValue()
     {
