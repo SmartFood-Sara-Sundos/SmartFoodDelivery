@@ -38,8 +38,10 @@ class NotificationTest
         Order order = new Order("O-002", null, null, Collections.emptyList(), "Nablus");
         order.addObserver(notifier);
 
-        order.setStatus("Out for Delivery");
-
+        order.updateStatus("Confirmed");
+        order.updateStatus("Preparing");
+        order.updateStatus("Ready");
+        order.updateStatus("Out for Delivery");
 
         verify(mockEmailService, times(1)).sendEmail(
                 eq("sara@example.com"),
@@ -57,7 +59,11 @@ class NotificationTest
         Order order = new Order("O-003", null, null, Collections.emptyList(), "Nablus");
         order.addObserver(notifier);
 
-        order.setStatus("Delivered");
+        order.updateStatus("Confirmed");
+        order.updateStatus("Preparing");
+        order.updateStatus("Ready");
+        order.updateStatus("Out for Delivery");
+        order.updateStatus("Delivered");
 
         verify(mockEmailService, times(1)).sendEmail(
                 eq("sara@example.com"),
@@ -74,7 +80,7 @@ class NotificationTest
         Order order = new Order("O-004", null, null, Collections.emptyList(), "Nablus");
         order.addObserver(notifier);
 
-        order.setStatus("Confirmed");
+        order.updateStatus("Confirmed");
 
         verify(mockEmailService, times(1)).sendEmail(
                 eq("restaurant@kfc.com"),

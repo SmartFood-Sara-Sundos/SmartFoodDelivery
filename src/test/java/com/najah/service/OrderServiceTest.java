@@ -3,7 +3,6 @@ package com.najah.service;
 import com.najah.domain.*;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -59,7 +58,8 @@ class OrderServiceTest
         Order order = new Order("O-003", customer, rest, Arrays.asList(new OrderItem(item,1)),"Nablus");
         orderService.placeOrder(order);
 
-        order.setStatus("Preparing");
+        orderService.updateOrderStatus(order, "Confirmed");
+        orderService.updateOrderStatus(order, "Preparing");
 
         boolean isCancelled = orderService.cancelOrder("O-003");
 
@@ -193,7 +193,11 @@ class OrderServiceTest
         OrderService orderService = new OrderService();
         Order order = new Order("O-999", null, null, Collections.emptyList(), "Nablus");
 
-        order.setStatus("Delivered");
+        order.updateStatus("Confirmed");
+        order.updateStatus("Preparing");
+        order.updateStatus("Ready");
+        order.updateStatus("Out for Delivery");
+        order.updateStatus("Delivered");
 
         Exception e = assertThrows(IllegalArgumentException.class, () -> {
             orderService.updateOrderStatus(order, "Confirmed");

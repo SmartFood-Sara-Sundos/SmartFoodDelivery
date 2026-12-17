@@ -1,6 +1,5 @@
 package com.najah.domain;
 
-import java.util.Objects;
 public class MenuItem
 {
     private String id;
