@@ -56,6 +56,9 @@ public class OrderService {
         }
 
         Restaurant restaurant = order.getRestaurant();
+        if (!restaurant.isOpen()) {
+            throw new IllegalArgumentException("Rejected:Restaurant is closed");
+        }
 
         if (order.getDeliveryAddress() == null
                 || order.getDeliveryAddress().trim().isEmpty()) {
